@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Task Manager Login</title>
+
+    
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+           
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+          
+    background-image: url("./background.png");
+            
+        }
+
+        .login-box{
+
+            width:500px;
+
+            background:rgba(11, 11, 10, 0.89);
+
+            padding:50px;
+
+            border-radius:25px;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            box-shadow:0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .title{
+
+            text-align:center;
+
+            color:white;
+
+            margin-bottom:10px;
+
+            font-size:25px;
+
+            font-weight:bold;
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#bdbdbd;
+
+            margin-bottom:40px;
+
+            font-size:18px;
+        }
+
+        label{
+
+            color:white;
+
+            font-size:20px;
+
+            font-weight:bold;
+
+            display:block;
+
+            margin-bottom:10px;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:18px;
+
+            margin-bottom:25px;
+
+            border:1px solid rgba(221, 26, 26, 0.1);
+
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.08);
+
+            color:white;
+
+            font-size:18px;
+        }
+
+        input::placeholder{
+            color:#8f8f8f;
+        }
+
+        .forgot{
+
+            text-align:right;
+
+            margin-bottom:30px;
+        }
+
+        .forgot a{
+
+            color:#002fff;
+
+            text-decoration:none;
+
+            font-size:16px;
+
+            font-weight:bold;
+        }
+
+        button{
+
+            width:25%;
+
+            padding:18px;
+
+            border:none;
+
+
+            
+            text-align: center;
+            border-radius:12px;
+
+            background:#0040ff;
+
+            color:white;
+
+            font-size:20px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#16a63d;
+        }
+
+        .demo{
+
+            text-align:center;
+
+            margin-top:35px;
+
+            color:#8d8d8d;
+
+            font-size:16px;
+        }
+
+        .demo span{
+
+            color:#00ff6a;
+
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1 class="title">
+            👋 Welcome Back
+        </h1>
+
+        <p class="subtitle">
+            Sign in to your Task Manager
+        </p>
+
+        <!-- LOGIN FORM -->
+
+        <form onsubmit="loginUser(event)">
+
+            <label>
+                Username
+            </label>
+
+            <input type="text"
+                   id="username"
+                   placeholder="Enter your username"
+                   required>
+
+            <label>
+                Password
+            </label>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <div class="forgot">
+
+                <a href="#">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <button type="submit">
+
+                Login
+
+            </button>
+
+        </form>
+
+        <p class="demo">
+            
+
+            Demo Password =
+            <span>1234</span>
+
+        </p>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function loginUser(event){
+
+            // stop page refresh
+            event.preventDefault();
+
+            // get input values
+            let username =
+                document.getElementById("username").value;
+
+            let password =
+                document.getElementById("password").value;
+
+            // check password
+            if(password === "1234"){
+
+                alert("Login Successful");
+
+                // open task manager page
+                window.location.href = "index.html";
+
+            }
+
+            else{
+
+                alert("Wrong Password");
+
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
