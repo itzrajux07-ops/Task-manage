@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body background="./background.png">
+
+    <div class="container">
+
+        <h1>Task Manager</h1>
+
+        <!-- Input Section -->
+
+        <div class="task-input">
+
+            <input type="text"
+                   id="taskInput"
+                   placeholder="Enter your task">
+
+            <input type="datetime-local"
+                   id="taskTime">
+
+            <button onclick="addTask()">
+                Add
+            </button>
+
+            <!-- Alarm Sound -->
+
+        <audio id="alarmSound" src="alarm.mp3"></audio>
+
+            <button onclick="testSound()">
+                Test Alarm
+            </button>
+
+        </div>
+
+        <!-- Task Stats -->
+
+        <div class="task-stats">
+
+            <p>
+                Total:
+                <span id="totalTasks">0</span>
+            </p>
+
+            <p>
+                Completed:
+                <span id="completedTasks">0</span>
+            </p>
+
+            <p>
+                Pending:
+                <span id="pendingTasks">0</span>
+            </p>
+
+        </div>
+
+        <!-- Empty Message -->
+
+        <p id="emptyMessage">
+
+            No tasks available
+
+        </p>
+
+        <!-- Task List -->
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
